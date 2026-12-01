@@ -225,6 +225,27 @@ public class MainActivity extends Activity {
             });
         }
 
+        /** Suit les redirections d'un lien court (vm.tiktok.com...) puis rappelle window.__linkResolved(id, urlFinale). */
+        @JavascriptInterface
+        public void resolveLink(final String id, final String url) {
+            new Thread(new Runnable() { public void run() {
+                String fu = "";
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL(url).openConnection();
+                    c.setInstanceFollowRedirects(true);
+                    c.setConnectTimeout(6000); c.setReadTimeout(6000);
+                    c.setRequestProperty("User-Agent", "Mozilla/5.0 (Linux; Android 13) AppleWebKit/537.36 Chrome/120 Mobile Safari/537.36");
+                    c.getResponseCode();
+                    fu = c.getURL().toString();
+                    c.disconnect();
+                } catch (Exception ignored) { }
+                final String r = fu, i = id;
+                runOnUiThread(new Runnable() { public void run() {
+                    wv.evaluateJavascript("window.__linkResolved&&window.__linkResolved(" + JSONObject.quote(i) + "," + JSONObject.quote(r) + ")", null);
+                } });
+            } }).start();
+        }
+
         @JavascriptInterface
         public void mediaStop() {
             runOnUiThread(new Runnable() {
@@ -321,6 +342,16 @@ public class MainActivity extends Activity {
     }
 
     private void launchLink(Uri u) {
+        try {
+            String hh = u.getHost() == null ? "" : u.getHost();
+            if (("https".equals(u.getScheme()) || "http".equals(u.getScheme())) && !hh.contains("google.") && !hh.contains("supabase")) {
+                // Onglet integre : reste dans la tache Linko, un seul appui sur Retour ramene dans Linko.
+                androidx.browser.customtabs.CustomTabsIntent.Builder cb = new androidx.browser.customtabs.CustomTabsIntent.Builder();
+                cb.setShowTitle(true);
+                cb.build().launchUrl(this, u);
+                return;
+            }
+        } catch (Exception ignored) { }
         try {
             Intent i = new Intent(Intent.ACTION_VIEW, u);
             ResolveInfo ri = getPackageManager().resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);

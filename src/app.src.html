@@ -1810,7 +1810,7 @@ ed_title:["Modifier la recette","Edit recipe"],ed_name:["Titre","Title"],ed_cat:
 pl_title:["Lecteur","Player"],pl_back:["Quitter le plein écran","Exit full screen"],pl_view:["Affichage","View"],pl_m_v:["Vidéo","Video"],pl_m_r:["Recette","Recipe"],pl_m_vr:["Vidéo + recette","Video + recipe"],pl_fs_d:["Texte plus petit","Smaller text"],pl_fs_u:["Texte plus grand","Larger text"],pl_norec:["Pas de fiche recette pour cette vidéo.","No recipe sheet for this video."],
 pl_all:["Tout lire","Play all"],pl_shuf:["Lecture aléatoire","Shuffle play"],pl_sel:["Lire la sélection ({n})","Play selection ({n})"],pl_prev:["Précédent","Previous"],pl_next:["Suivant","Next"],pl_play:["Lecture","Play"],pl_pause:["Pause","Pause"],
 pl_shuf_on:["Aléatoire : activé","Shuffle: on"],pl_shuf_off:["Aléatoire : désactivé","Shuffle: off"],pl_rep0:["Répétition : désactivée","Repeat: off"],pl_rep1:["Répétition : toute la liste","Repeat: whole list"],pl_rep2:["Répétition : ce titre","Repeat: this one"],
-pl_none:["Aucune vidéo de cette liste ne peut être lue dans Linko.","None of these videos can be played inside Linko."],pl_skipped:["{n} lien(s) non lisible(s) dans Linko ignoré(s).","{n} link(s) not playable in Linko skipped."],pl_end:["Fin de la liste.","End of the list."],pl_err:["Lecture impossible, passage au suivant…","Can’t play this one, skipping…"],pl_noend:["Pour ce lien, l’enchaînement automatique n’est pas disponible.","Automatic next isn’t available for this link."],pl_noctl:["Pause/lecture : utilisez les boutons de la vidéo.","Use the video’s own buttons to play/pause."],
+pl_resolving:["Ouverture du lien…","Opening the link…"],pl_none:["Aucune vidéo de cette liste ne peut être lue dans Linko.","None of these videos can be played inside Linko."],pl_skipped:["{n} lien(s) non lisible(s) dans Linko ignoré(s).","{n} link(s) not playable in Linko skipped."],pl_end:["Fin de la liste.","End of the list."],pl_err:["Lecture impossible, passage au suivant…","Can’t play this one, skipping…"],pl_noend:["Pour ce lien, l’enchaînement automatique n’est pas disponible.","Automatic next isn’t available for this link."],pl_noctl:["Pause/lecture : utilisez les boutons de la vidéo.","Use the video’s own buttons to play/pause."],
 rd_play:["Lire la vidéo","Play video"],rd_read:["Mode lecture","Reading mode"],rd_both:["Vidéo + recette","Video + recipe"],rd_edit:["Modifier","Edit"]});
 
 /* ===== v1.15 : étapes courtes, éditeur, plein écran, lecteur playlist ===== */
@@ -1882,7 +1882,12 @@ function plIds(scope){let ls;
  else ls=[];return ls.map(l=>l.id)}
 const plBar=scope=>{const n=plIds(scope).filter(id=>plOk(S.links.find(x=>x.id===id))).length;return n?`<div class="plbar" role="group" aria-label="${esc(t("pl_title"))}"><button class="btn" data-a="plall" data-id="${scope}">${ic("ic-play")}<span class="lb">${t("pl_all")}</span></button><button class="btn o" data-a="plsh" data-id="${scope}">${ic("ic-shuffle")}<span class="lb">${t("pl_shuf")}</span></button></div>`:""};
 function plMix(first){const cur=first||PL.order[PL.i];const rest=PL.ids.filter(x=>x!==cur);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}PL.order=cur?[cur,...rest]:rest;PL.i=0}
-function plStart(ids,o){o=o||{};const ok=ids.filter(id=>plOk(S.links.find(x=>x.id===id)));
+const SHORTV=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,"");return h==="vm.tiktok.com"||h==="vt.tiktok.com"||(h==="tiktok.com"&&/^\/t\//.test(x.pathname))||h==="dai.ly"&&false}catch(e){return false}};
+const RSV={};window.__linkResolved=(id,u)=>{const f=RSV[id];delete RSV[id];f&&f(u)};
+function plStart(ids,o){o=o||{};
+ if(ids.length===1&&window.LinkoNative&&LinkoNative.resolveLink&&!o._r){const l=S.links.find(x=>x.id===ids[0]);
+  if(l&&!embedOf(l.url)&&SHORTV(l.url)){toast(t("pl_resolving"));let done=false;const go=u=>{if(done)return;done=true;if(u&&/^https:\/\//.test(u)){const c=u.split("?")[0];if(c!==l.url){l.url=c;save()}}plStart(ids,Object.assign({},o,{_r:1}))};RSV[l.id]=go;setTimeout(()=>go(""),7000);try{LinkoNative.resolveLink(l.id,l.url)}catch(e){go("")}return}}
+const ok=ids.filter(id=>plOk(S.links.find(x=>x.id===id)));
  if(!ok.length){const l=S.links.find(x=>x.id===ids[0]);if(l&&ids.length===1){try{if(window.LinkoNative&&LinkoNative.openExternal)LinkoNative.openExternal(l.url);else window.open(l.url,"_blank","noopener")}catch(e){}}else toast(t("pl_none"));return}
  if(ids.length>ok.length)toast(t("pl_skipped",{n:ids.length-ok.length}));
  if(o.shuf!=null){S.set.plShuf=!!o.shuf;save()}

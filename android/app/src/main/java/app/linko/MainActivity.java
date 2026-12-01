@@ -215,6 +215,17 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void immersive(final boolean on) {
+            runOnUiThread(new Runnable() {
+                public void run() {
+                    View d = getWindow().getDecorView();
+                    d.setSystemUiVisibility(on ? (View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_FULLSCREEN
+                            | View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN) : View.SYSTEM_UI_FLAG_VISIBLE);
+                }
+            });
+        }
+
+        @JavascriptInterface
         public void mediaStop() {
             runOnUiThread(new Runnable() {
                 public void run() { try { stopService(new Intent(MainActivity.this, PlayerService.class)); } catch (Exception e) { } }

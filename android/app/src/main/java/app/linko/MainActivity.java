@@ -362,7 +362,10 @@ public class MainActivity extends Activity {
                 // Onglet integre : reste dans la tache Linko, un seul appui sur Retour ramene dans Linko.
                 androidx.browser.customtabs.CustomTabsIntent.Builder cb = new androidx.browser.customtabs.CustomTabsIntent.Builder();
                 cb.setShowTitle(true);
-                cb.build().launchUrl(this, u);
+                androidx.browser.customtabs.CustomTabsIntent cti = cb.build();
+                String bp = androidx.browser.customtabs.CustomTabsClient.getPackageName(this, null);
+                if (bp != null) cti.intent.setPackage(bp); // force le navigateur : pas de passage par l'appli Facebook / TikTok
+                cti.launchUrl(this, u);
                 return;
             }
         } catch (Exception ignored) { }

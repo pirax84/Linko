@@ -345,7 +345,7 @@ html.lefty .fin{left:5rem;right:.9rem}
 .edbar{position:sticky;bottom:4.6rem;z-index:50;display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:var(--sf);border:var(--bw) solid var(--ln);border-radius:1rem;padding:.55rem;box-shadow:var(--sh)}
 #pl{display:none;position:fixed;inset:0;width:100vw;height:100vh;height:100dvh;z-index:55;background:#05080f;color:#fff;flex-direction:column}
 #pl .plt{display:flex;align-items:center;gap:.5rem;padding:.5rem .6rem;padding-top:calc(.5rem + env(safe-area-inset-top))}#pl .plx{display:flex;align-items:center;gap:.4rem;min-height:3rem;padding:0 1rem 0 .7rem;border-radius:1.5rem;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:1rem}#pl .plx svg{width:1.4rem;height:1.4rem}#pl .plx span{white-space:nowrap}@media(max-width:560px){#pl .plm button span{display:none}#pl .plm button{padding:0;width:2.6rem;justify-content:center}#pl .plm{flex-wrap:nowrap}}
-#pl .plm{display:flex;gap:.35rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}#pl .plm button{display:flex;align-items:center;gap:.3rem;min-height:2.6rem;padding:0 .7rem;border-radius:1.3rem;background:rgba(255,255,255,.12);color:#fff;font-size:.82rem;font-weight:600}#pl .plm button[aria-pressed=true]{background:var(--ac);color:var(--on)}#pl .plm svg{width:1.1rem;height:1.1rem}
+#pl .plo{width:2.6rem;height:2.6rem;border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center;flex:none}#pl .plo svg{width:1.1rem;height:1.1rem}#pl .plm{display:flex;gap:.35rem;margin-left:auto;flex-wrap:wrap;justify-content:flex-end}#pl .plm button{display:flex;align-items:center;gap:.3rem;min-height:2.6rem;padding:0 .7rem;border-radius:1.3rem;background:rgba(255,255,255,.12);color:#fff;font-size:.82rem;font-weight:600}#pl .plm button[aria-pressed=true]{background:var(--ac);color:var(--on)}#pl .plm svg{width:1.1rem;height:1.1rem}
 #pl .plbody{flex:1;min-height:0;display:flex;flex-direction:column}#pl .plv{position:relative;background:#000;flex:1;min-height:0}#pl .plv iframe,#pl .plv>div{position:absolute;inset:0;width:100%;height:100%;border:0}
 #pl .plr{display:none;overflow:auto;padding:1rem 1.2rem 2rem;background:var(--bg);color:var(--ink);font-size:var(--rf,1.35rem);line-height:1.5}
 #pl .plr h2{font-size:1.25em;margin:.2em 0}#pl .plr h3{font-size:.9em;text-transform:uppercase;letter-spacing:.06em;color:var(--mut);margin:1.1em 0 .4em}.plmeta{color:var(--mut);font-size:.85em;margin:0}
@@ -423,6 +423,7 @@ html.lefty .fin{left:5rem;right:.9rem}
 <symbol id="ic-shuffle" viewBox="0 0 24 24"><path d="M3 7h3c3 0 5 2 6 5s3 5 6 5h3M3 17h3c1.5 0 2.7-.5 3.7-1.4M14 8.4C15 7.5 16.300 7 18 7h3M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
 <symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/></symbol>
 <symbol id="ic-repeat1" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3M11 10l1.500-1v6"/></symbol>
+<symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
 </defs></svg>
 
 <div id="app"></div>
@@ -3482,6 +3483,8 @@ function embedOf(u){try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,"")
  if(h==="tiktok.com"){const m=x.pathname.match(/\/video\/(\d{15,})/);if(m)return{u:`https://www.tiktok.com/player/v1/${m[1]}`,r:"p",k:"tt"}}
  if(h==="vimeo.com"){const m=x.pathname.match(/\/(\d{6,})/);if(m)return{u:`https://player.vimeo.com/video/${m[1]}`,r:"w",k:"vm"}}
  if(h==="dailymotion.com"||h==="dai.ly"){const m=h==="dai.ly"?x.pathname.match(/^\/([a-z0-9]+)/i):x.pathname.match(/\/video\/([a-z0-9]+)/i);if(m)return{u:`https://www.dailymotion.com/embed/video/${m[1]}`,r:"w",k:"dm"}}
+ if(h==="facebook.com"||h==="fb.watch"){const P=x.pathname;if(h==="fb.watch"?P.length>2:/\/(watch|videos|reel|share\/[vr])\b/.test(P)||x.searchParams.get("v")){const cu=h==="fb.watch"?"https://fb.watch"+P:"https://www.facebook.com"+P+(x.searchParams.get("v")?"?v="+x.searchParams.get("v"):"");return{u:`https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(cu)}&show_text=false&autoplay=true`,r:/\/reel\b/.test(P)?"p":"w",k:"fb"}}}
+ if(h==="instagram.com"){const m=x.pathname.match(/^\/(?:[\w.]+\/)?(reel|reels|p|tv)\/([\w-]+)/);if(m)return{u:`https://www.instagram.com/${m[1]==="reels"?"reel":m[1]}/${m[2]}/embed`,r:"p",k:"ig"}}
  if(h==="twitch.tv"){const m=x.pathname.match(/\/videos\/(\d{6,})/);if(m)return{u:`https://player.twitch.tv/?video=v${m[1]}&parent=${location.hostname||"localhost"}&autoplay=false`,r:"w",k:"tw"}}}catch(e){}return null}
 const feedList=()=>(S.feed||[]).filter(i=>S.ff==="all"||i.by===S.ff);
 function fitem(it){
@@ -4248,7 +4251,7 @@ ed_title:["Modifier la recette","Edit recipe"],ed_name:["Titre","Title"],ed_cat:
 pl_title:["Lecteur","Player"],pl_back:["Quitter le plein écran","Exit full screen"],pl_view:["Affichage","View"],pl_m_v:["Vidéo","Video"],pl_m_r:["Recette","Recipe"],pl_m_vr:["Vidéo + recette","Video + recipe"],pl_fs_d:["Texte plus petit","Smaller text"],pl_fs_u:["Texte plus grand","Larger text"],pl_norec:["Pas de fiche recette pour cette vidéo.","No recipe sheet for this video."],
 pl_all:["Tout lire","Play all"],pl_shuf:["Lecture aléatoire","Shuffle play"],pl_sel:["Lire la sélection ({n})","Play selection ({n})"],pl_prev:["Précédent","Previous"],pl_next:["Suivant","Next"],pl_play:["Lecture","Play"],pl_pause:["Pause","Pause"],
 pl_shuf_on:["Aléatoire : activé","Shuffle: on"],pl_shuf_off:["Aléatoire : désactivé","Shuffle: off"],pl_rep0:["Répétition : désactivée","Repeat: off"],pl_rep1:["Répétition : toute la liste","Repeat: whole list"],pl_rep2:["Répétition : ce titre","Repeat: this one"],
-pl_resolving:["Ouverture du lien…","Opening the link…"],pl_none:["Aucune vidéo de cette liste ne peut être lue dans Linko.","None of these videos can be played inside Linko."],pl_skipped:["{n} lien(s) non lisible(s) dans Linko ignoré(s).","{n} link(s) not playable in Linko skipped."],pl_end:["Fin de la liste.","End of the list."],pl_err:["Lecture impossible, passage au suivant…","Can’t play this one, skipping…"],pl_noend:["Pour ce lien, l’enchaînement automatique n’est pas disponible.","Automatic next isn’t available for this link."],pl_noctl:["Pause/lecture : utilisez les boutons de la vidéo.","Use the video’s own buttons to play/pause."],
+pl_orig:["Ouvrir la vidéo d’origine","Open the original video"],pl_resolving:["Ouverture du lien…","Opening the link…"],pl_none:["Aucune vidéo de cette liste ne peut être lue dans Linko.","None of these videos can be played inside Linko."],pl_skipped:["{n} lien(s) non lisible(s) dans Linko ignoré(s).","{n} link(s) not playable in Linko skipped."],pl_end:["Fin de la liste.","End of the list."],pl_err:["Lecture impossible, passage au suivant…","Can’t play this one, skipping…"],pl_noend:["Pour ce lien, l’enchaînement automatique n’est pas disponible.","Automatic next isn’t available for this link."],pl_noctl:["Pause/lecture : utilisez les boutons de la vidéo.","Use the video’s own buttons to play/pause."],
 rd_play:["Lire la vidéo","Play video"],rd_read:["Mode lecture","Reading mode"],rd_both:["Vidéo + recette","Video + recipe"],rd_edit:["Modifier","Edit"]});
 
 /* ===== v1.15 : étapes courtes, éditeur, plein écran, lecteur playlist ===== */
@@ -4320,11 +4323,11 @@ function plIds(scope){let ls;
  else ls=[];return ls.map(l=>l.id)}
 const plBar=scope=>{const n=plIds(scope).filter(id=>plOk(S.links.find(x=>x.id===id))).length;return n?`<div class="plbar" role="group" aria-label="${esc(t("pl_title"))}"><button class="btn" data-a="plall" data-id="${scope}">${ic("ic-play")}<span class="lb">${t("pl_all")}</span></button><button class="btn o" data-a="plsh" data-id="${scope}">${ic("ic-shuffle")}<span class="lb">${t("pl_shuf")}</span></button></div>`:""};
 function plMix(first){const cur=first||PL.order[PL.i];const rest=PL.ids.filter(x=>x!==cur);for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]]}PL.order=cur?[cur,...rest]:rest;PL.i=0}
-const SHORTV=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,"");return h==="vm.tiktok.com"||h==="vt.tiktok.com"||(h==="tiktok.com"&&/^\/t\//.test(x.pathname))||h==="dai.ly"&&false}catch(e){return false}};
+const SHORTV=u=>{try{const x=new URL(u),h=x.hostname.replace(/^(www|m)\./,"");return h==="vm.tiktok.com"||h==="vt.tiktok.com"||(h==="tiktok.com"&&/^\/t\//.test(x.pathname))||h==="fb.watch"||h==="fb.me"||(h==="facebook.com"&&/^\/share\//.test(x.pathname)&&!/^\/share\/[vr]\//.test(x.pathname))}catch(e){return false}};
 const RSV={};window.__linkResolved=(id,u)=>{const f=RSV[id];delete RSV[id];f&&f(u)};
 function plStart(ids,o){o=o||{};
  if(ids.length===1&&window.LinkoNative&&LinkoNative.resolveLink&&!o._r){const l=S.links.find(x=>x.id===ids[0]);
-  if(l&&!embedOf(l.url)&&SHORTV(l.url)){toast(t("pl_resolving"));let done=false;const go=u=>{if(done)return;done=true;if(u&&/^https:\/\//.test(u)){const c=u.split("?")[0];if(c!==l.url){l.url=c;save()}}plStart(ids,Object.assign({},o,{_r:1}))};RSV[l.id]=go;setTimeout(()=>go(""),7000);try{LinkoNative.resolveLink(l.id,l.url)}catch(e){go("")}return}}
+  if(l&&!embedOf(l.url)&&SHORTV(l.url)){toast(t("pl_resolving"));let done=false;const go=u=>{if(done)return;done=true;if(u&&/^https:\/\//.test(u)){const c=/tiktok\.com/.test(u)?u.split("?")[0]:u;if(c!==l.url){l.url=c;save()}}plStart(ids,Object.assign({},o,{_r:1}))};RSV[l.id]=go;setTimeout(()=>go(""),7000);try{LinkoNative.resolveLink(l.id,l.url)}catch(e){go("")}return}}
 const ok=ids.filter(id=>plOk(S.links.find(x=>x.id===id)));
  if(!ok.length){const l=S.links.find(x=>x.id===ids[0]);if(l&&ids.length===1){try{if(window.LinkoNative&&LinkoNative.openExternal)LinkoNative.openExternal(l.url);else window.open(l.url,"_blank","noopener")}catch(e){}}else toast(t("pl_none"));return}
  if(ids.length>ok.length)toast(t("pl_skipped",{n:ids.length-ok.length}));
@@ -4334,7 +4337,7 @@ const ok=ids.filter(id=>plOk(S.links.find(x=>x.id===id)));
  plOpen();plLoad()}
 function plOpenRead(id){const l=S.links.find(x=>x.id===id);if(!l||!l.rec)return;PL.ids=[];PL.order=[];PL.i=0;PL.read=id;PL.mode="r";plOpen();plLoad()}
 function plOpen(){if(!PL.on){PL.on=true;pushH();let d=$("#pl");if(!d){d=document.createElement("div");d.id="pl";d.setAttribute("role","dialog");d.setAttribute("aria-modal","true");d.setAttribute("aria-label",t("pl_title"));document.body.appendChild(d)}
-  d.innerHTML=`<div class="plt"><button class="plx" data-a="plx" aria-label="${esc(t("pl_back"))}">${ic("ic-back")}<span>${t("pl_back")}</span></button><div class="plm" id="plm" role="group" aria-label="${esc(t("pl_view"))}"></div></div><div class="plbody"><div class="plv" id="plv"></div><div class="plr" id="plr" tabindex="0"></div></div><div class="plc" id="plc"></div>`;
+  d.innerHTML=`<div class="plt"><button class="plx" data-a="plx" aria-label="${esc(t("pl_back"))}">${ic("ic-back")}<span>${t("pl_back")}</span></button><button class="plo" data-a="plopen" aria-label="${esc(t("pl_orig"))}">${ic("ic-ext")}</button><div class="plm" id="plm" role="group" aria-label="${esc(t("pl_view"))}"></div></div><div class="plbody"><div class="plv" id="plv"></div><div class="plr" id="plr" tabindex="0"></div></div><div class="plc" id="plc"></div>`;
   d.style.display="flex";keepAwake(true);
   try{const f=d.requestFullscreen||d.webkitRequestFullscreen;if(f){const r=f.call(d,{navigationUI:"hide"});r&&r.catch&&r.catch(()=>{})}}catch(e){}
   try{if(window.LinkoNative&&LinkoNative.immersive)LinkoNative.immersive(true)}catch(e){}
@@ -4383,7 +4386,7 @@ function plLoad(){clearTimeout(PL.wd);plKill();const tok=++PL.tok;PL.playing=fal
   PL.eng={play(){if(em.k==="vm")post({method:"play"});else if(em.k==="dm")post("play");else post({"x-tiktok-player":true,type:"play"})},pause(){if(em.k==="vm")post({method:"pause"});else if(em.k==="dm")post("pause");else post({"x-tiktok-player":true,type:"pause"})},destroy(){PL.msg=null}};
   box.appendChild(f);return}
  plPlain(box,em,l,false)}
-function plPlain(box,em,l,warn){PL.noEnd=true;box.innerHTML="";const f=document.createElement("iframe");f.title=l.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.src=em.u+(em.u.indexOf("?")>0?"&":"?")+"autoplay=1";box.appendChild(f);PL.playing=true;PL.eng={play(){},pause(){},destroy(){}};plUI();if(warn||em.k==="tw")toast(t("pl_noend"))}
+function plPlain(box,em,l,warn){PL.noEnd=true;box.innerHTML="";const f=document.createElement("iframe");f.title=l.title;f.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";f.setAttribute("allowfullscreen","");f.src=em.u+(em.u.indexOf("?")>0?"&":"?")+"autoplay=1";box.appendChild(f);PL.playing=true;PL.eng={play(){},pause(){},destroy(){}};plUI();if(warn||em.k==="tw"||em.k==="fb"||em.k==="ig")toast(t("pl_noend"))}
 function plAdvAfterErr(tok){setTimeout(()=>{if(tok!==PL.tok||!PL.on)return;if(PL.order.length>1)plNext(true);else plUI()},2500)}
 function ytApi(cb){let done=false;const once=ok=>{if(done)return;done=true;cb(ok)};if(window.YT&&YT.Player)return once(true);
  (window._ytq=window._ytq||[]).push(once);if(!window._ytl){window._ytl=1;const s=document.createElement("script");s.src="https://www.youtube.com/iframe_api";s.onerror=()=>{window._ytq.splice(0).forEach(f=>f(false))};document.head.appendChild(s);const p=window.onYouTubeIframeAPIReady;window.onYouTubeIframeAPIReady=()=>{try{p&&p()}catch(e){}window._ytq.splice(0).forEach(f=>f(true))}}
@@ -4421,6 +4424,7 @@ const _a11=act2;act2=function(a,id,el){switch(a){
  case"vboth":plStart([id],{mode:"vr"});return true;
  case"vread":plOpenRead(id);return true;
  case"plx":back();return true;
+ case"plopen":{const l=PL.read?S.links.find(x=>x.id===PL.read):plCur();if(l){try{if(window.LinkoNative&&LinkoNative.openExternal)LinkoNative.openExternal(l.url);else window.open(l.url,"_blank","noopener")}catch(e){}}return true}
  case"plmode":{PL.mode=id;const l=PL.read?S.links.find(x=>x.id===PL.read):plCur();if(PL.read&&id!=="r"){const rid=PL.read;PL.read=null;plStart([rid],{mode:id});return true}plUI();return true}
  case"plfs":{S.set.rfs=Math.max(1,Math.min(2.6,Math.round(((S.set.rfs||1.35)+(+id)*.15)*100)/100));save();plUI();return true}
  case"plpp":plToggle();return true;

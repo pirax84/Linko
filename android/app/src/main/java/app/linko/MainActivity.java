@@ -86,6 +86,8 @@ public class MainActivity extends Activity {
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u = r.getUrl();
                 if (HOST.equals(u.getHost())) return false;
+                // Lien « tel: » : ouvre l'appli Telephone avec le numero (la personne appuie elle-meme sur Appeler).
+                if ("tel".equals(u.getScheme())) { dialNumber(u.getSchemeSpecificPart()); return true; }
                 openLink(u);
                 return true;
             }
@@ -146,7 +148,19 @@ public class MainActivity extends Activity {
 
 
     /** Lit une page web (sans les blocages CORS du navigateur) et renvoie son code a la page Linko. */
+    private void dialNumber(String raw) {
+        StringBuilder n = new StringBuilder();
+        if (raw != null) for (char ch : raw.toCharArray()) if (Character.isDigit(ch) || ch == '+' || ch == '*' || ch == '#') n.append(ch);
+        if (n.length() == 0) return;
+        try { startActivity(new Intent(Intent.ACTION_DIAL, Uri.parse("tel:" + Uri.encode(n.toString())))); } catch (Exception ignored) { }
+    }
+
     private class Bridge {
+        /** Appel telephonique : ouvre l'appli Telephone avec le numero deja ecrit. */
+        @JavascriptInterface
+        public void dial(final String number) { runOnUiThread(new Runnable() { public void run() { dialNumber(number); } }); }
+
+
         @JavascriptInterface
         public void fetchPost(final String id, final String url, final String body, final String ua) {
             new Thread(new Runnable() {

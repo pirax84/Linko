@@ -140,6 +140,17 @@ html.lefty .opt{flex-direction:row-reverse;text-align:right}
 .auto{font-size:.8rem;color:var(--mut);margin-bottom:.8rem}
 .lab{font-size:.85rem;font-weight:600;color:var(--mut);margin-bottom:.4rem}
 .qrw{display:grid;place-items:center;margin:.2rem 0 .8rem}
+/* Appel téléphonique : gros boutons faciles à toucher */
+.bt.callbt{background:var(--ac);color:var(--on);border-color:var(--ac)}
+.bt.callbt svg{color:var(--on)}
+.callrow{display:flex;align-items:center;gap:.5rem}.callrow .opt{flex:1}
+.opt.callgo{min-height:3.4rem}
+.callform{display:flex;flex-direction:column;gap:.5rem}
+.callform input,#calledf input{font-size:1.15rem;letter-spacing:.03em}
+.telbig{text-align:center;font-size:1.8rem;font-weight:800;letter-spacing:.05em;margin:.3rem 0 .9rem}
+.btn.callyes{min-height:3.6rem;font-size:1.1rem}
+.callact{display:flex;gap:.5rem;margin-top:.6rem}
+.callqr img{width:min(100%,15rem);background:#fff}
 .qrw img{width:min(100%,19rem);height:auto;border-radius:1rem;border:var(--bw) solid var(--ln);background:#F4F7FB}
 .qfull{position:fixed;inset:0;background:#fff;z-index:90;display:grid;place-items:center;padding:1rem}
 .qfull img{width:min(94vw,86vh);height:auto}
@@ -382,7 +393,7 @@ html.lefty .fin{left:5rem;right:.9rem}
 <symbol id="ic-check" viewBox="0 0 24 24"><path d="M5 13l4 4L19 7"/></symbol>
 <symbol id="ic-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 8l9 6 9-6"/></symbol>
 <symbol id="ic-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
-<symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+<symbol id="ic-phone" viewBox="0 0 24 24"><path d="M21 16.4v2.8a1.9 1.9 0 0 1-2.1 1.9 18.8 18.8 0 0 1-8.2-2.9 18.5 18.5 0 0 1-5.7-5.7A18.8 18.8 0 0 1 2.1 4.2 1.9 1.9 0 0 1 4 2.1h2.8a1.9 1.9 0 0 1 1.9 1.6c.1.9.4 1.8.7 2.6a1.9 1.9 0 0 1-.4 2L7.8 9.5a15.2 15.2 0 0 0 5.7 5.7l1.2-1.2a1.9 1.9 0 0 1 2-.4c.8.3 1.7.6 2.6.7a1.9 1.9 0 0 1 1.7 2.1z"/></symbol><symbol id="ic-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="3"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
 <symbol id="ic-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
 <symbol id="ic-inbox" viewBox="0 0 24 24"><path d="M3 13l3-8h12l3 8v6a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
 <symbol id="ic-micoff" viewBox="0 0 24 24"><path d="M9 9V6a3 3 0 0 1 5.6-1.5M15 10v1a3 3 0 0 1-4.5 2.6M5 11a7 7 0 0 0 11 5.7M19 11a7 7 0 0 1-.6 2.8M12 18v3M3 3l18 18"/></symbol><symbol id="ic-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol><symbol id="ic-mic" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></symbol>
@@ -2783,6 +2794,20 @@ en:[
 ["10. Changes",["These terms may change. We will give reasonable notice. Continuing to use Linko after an update means you accept it."]],
 ["11. Governing law and disputes",["These terms are governed by French law. If you are a consumer, you may use a consumer mediator free of charge: [mediator name and contact]. Failing agreement, the courts designated by law have jurisdiction."]]]};
 let L="fr";
+Object.assign(T,{
+ call:["Appeler","Call"],call_t:["Appeler","Call"],call_sub:["Appel téléphonique : Linko ouvre l’appli Téléphone avec le numéro.","Phone call: Linko opens the Phone app with the number."],
+ call_friend:["Numéro de {n}","{n}’s number"],call_add:["Ajouter un numéro","Add a number"],call_edit:["Modifier le numéro","Edit the number"],
+ call_book:["Carnet rapide","Quick contacts"],call_book_empty:["Aucun numéro enregistré pour l’instant.","No saved number yet."],
+ call_other:["Autre numéro","Other number"],call_num:["Numéro de téléphone","Phone number"],call_name:["Nom (pour le carnet)","Name (for quick contacts)"],
+ call_save:["Enregistrer dans le carnet","Save to quick contacts"],call_go:["Appeler ce numéro","Call this number"],
+ call_confirm:["Appeler {n} ?","Call {n}?"],call_yes:["Appeler","Call"],call_copy:["Copier le numéro","Copy the number"],call_cancel:["Annuler","Cancel"],
+ call_copied:["Numéro copié","Number copied"],call_bad:["Écrivez un numéro de téléphone valide","Enter a valid phone number"],call_saved:["Numéro enregistré","Number saved"],
+ call_del:["Retirer du carnet","Remove from quick contacts"],call_pc:["Scannez ce code avec votre téléphone : il propose d’appeler ce numéro.","Scan this code with your phone: it will offer to call this number."],
+ call_android:["L’appli Téléphone s’ouvre avec le numéro : touchez le bouton vert pour appeler.","The Phone app opens with the number: tap the green button to call."],
+ call_sync:["Les numéros restent dans votre compte Linko (synchronisés entre vos appareils).","Numbers stay in your Linko account (synced between your devices)."],
+ call_rshare:["Copier ou partager la recette","Copy or share the recipe"],call_rshare_sub:["Pour l’envoyer avant ou après l’appel","To send it before or after the call"],
+ call_rcopied:["Recette copiée : collez-la où vous voulez","Recipe copied: paste it wherever you like"]
+});
 const t=(k,v)=>{const e=T[k];let s=e?e[L==="en"?1:0]:k;if(v)for(const x in v)s=s.split("{"+x+"}").join(v[x]);return s};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=s=>document.querySelector(s);
@@ -3202,6 +3227,8 @@ function linkMenu(id){const l=S.links.find(x=>x.id===id);if(!l)return;
  <button class="opt" data-a="lfav" data-id="${id}">${ic("ic-star")}${l.fav?t("m_unfav"):t("m_fav")}</button>
  <button class="opt" data-a="lmove" data-id="${id}">${ic("ic-inbox")}${t("m_move")}</button>
  <button class="opt" data-a="lshare" data-id="${id}">${ic("ic-share")}${t("m_share")}</button>
+ <button class="opt" data-a="calll" data-id="${id}">${ic("ic-phone")}${t("call")}</button>
+ <button class="opt" data-a="rshare" data-id="${id}">${ic("ic-copy")}${t("call_rshare")}</button>
  <button class="opt" data-a="lqr" data-id="${id}">${ic("ic-qr")}${t("m_qr")}</button>
  <button class="opt" data-a="lrep" data-id="${id}">${ic("ic-flag")}${t("m_report")}</button>
  <button class="opt" data-a="ldel" data-id="${id}">${ic("ic-trash")}${t("m_del")}</button>`)}
@@ -3212,6 +3239,55 @@ function shareSheet(what,id){
 const shfHTML=()=>`<div class="chs" role="group">${S.friends.filter(f=>f.s==="ok").map(f=>`<button class="${S._sh.f===f.id?"on":""}" aria-pressed="${S._sh.f===f.id}" data-a="shf" data-id="${f.id}">${S._sh.f===f.id?ic("ic-check"):""}${esc(f.n)}</button>`).join("")}</div>`;
 function statusSheet(){sheet(`<div class="grab"></div><h2 id="sh-t">${t("st_sheet")}</h2>${["ok","away","busy","off"].map(s=>`<button class="opt s-${s} ${S.status===s?"on":""}" data-a="setst" data-id="${s}" aria-pressed="${S.status===s}"><span class="av" style="width:1.6rem;height:1.6rem;margin:.2rem .35rem;${s==="off"?"":"background:var(--c)"}" aria-hidden="true"></span>${stLabel(s)}</button>`).join("")}`)}
 /* ---------- actions ---------- */
+/* ---------- Appel téléphonique (lien « tel: ») ----------
+   Carnet : numéro de chaque ami (S.phones.f) + carnet rapide (S.phones.b), synchronisés avec le compte.
+   Toujours une confirmation avant l'appel. Android : appli Téléphone ; PC : code à scanner avec le téléphone. */
+const PH=()=>{S.phones=S.phones||{f:{},b:[]};S.phones.f=S.phones.f||{};S.phones.b=S.phones.b||[];return S.phones};
+const telClean=n=>String(n||"").replace(/[^\d+*#]/g,"").replace(/(?!^)\+/g,"");
+const telOk=n=>telClean(n).replace(/\D/g,"").length>=3;
+const telPretty=n=>{const c=telClean(n);if(/^0\d{9}$/.test(c))return c.replace(/(\d{2})(?=\d)/g,"$1 ");if(/^\+33\d{9}$/.test(c))return"+33 "+c.slice(3,4)+" "+c.slice(4).replace(/(\d{2})(?=\d)/g,"$1 ");return c};
+const isDesk=()=>!window.LinkoNative&&matchMedia("(hover:hover) and (pointer:fine)").matches;
+let CALL={};
+function recipeText(l){const r=l.rec,out=[l.title||"",l.url||""];if(r){if(r.ings&&r.ings.length){out.push("",t("rc_ing")!=="rc_ing"?t("rc_ing"):"Ingrédients");r.ings.forEach(i=>out.push("• "+(i.q?i.q+" ":"")+(i.u?i.u+" ":"")+i.n))}if(r.steps&&r.steps.length){out.push("");r.steps.forEach((x,k)=>out.push((k+1)+". "+String(x).replace(/<[^>]+>/g,"")))}}return out.join("\n").trim()}
+async function shareRecipe(l){const txt=recipeText(l);try{if(navigator.share&&!isDesk()){await navigator.share({title:l.title,text:txt});return}}catch(e){if(e&&e.name==="AbortError")return}
+ try{await navigator.clipboard.writeText(txt);toast(t("call_rcopied"))}catch(e){toast(t("call_rcopied"))}}
+function callSheet(ctx){CALL=ctx||{};const P=PH(),f=CALL.fid?S.friends.find(x=>x.id===CALL.fid):null,fn=f?P.f[f.id]||"":"";
+ const lnk=CALL.lid?S.links.find(x=>x.id===CALL.lid):null;
+ const friendRow=f?`<div class="lab">${t("call_friend",{n:esc(f.n)})}</div>${fn?`<button class="opt callgo" data-a="callask" data-id="f:${f.id}">${ic("ic-phone")}<span><b>${esc(f.n)}</b><small class="mut" style="display:block">${esc(telPretty(fn))}</small></span></button><button class="lnk" data-a="calledit" data-id="f:${f.id}">${t("call_edit")}</button>`:`<button class="opt" data-a="calledit" data-id="f:${f.id}">${ic("ic-plus")}${t("call_add")}</button>`}`:"";
+ const book=P.b.length?P.b.map((c,i)=>`<div class="callrow"><button class="opt callgo" data-a="callask" data-id="b:${i}">${ic("ic-phone")}<span><b>${esc(c.n)}</b><small class="mut" style="display:block">${esc(telPretty(c.num))}</small></span></button><button class="bt" data-a="calledit" data-id="b:${i}" aria-label="${esc(t("call_edit")+" "+c.n)}">${ic("ic-edit")}</button></div>`).join(""):`<p class="mut" style="margin:.2rem 0 .4rem">${t("call_book_empty")}</p>`;
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-phone")}${t("call_t")}</h2><p class="mut" style="margin:0 0 .6rem">${t("call_sub")}</p>
+ ${lnk?`<button class="opt" data-a="rshare" data-id="${lnk.id}">${ic("ic-copy")}<span><b>${t("call_rshare")}</b><small class="mut" style="display:block">${t("call_rshare_sub")}</small></span></button>`:""}
+ ${friendRow}<div class="lab" style="margin-top:.6rem">${t("call_book")}</div>${book}
+ <div class="lab" style="margin-top:.6rem">${t("call_other")}</div>
+ <form id="callform" class="callform"><input id="calln" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78" aria-label="${esc(t("call_num"))}"><button class="btn" type="submit">${ic("ic-phone")}${t("call_go")}</button></form>
+ <p class="mut" style="margin:.6rem 0 0;font-size:.85rem">${t("call_sync")}</p>`);
+ const fm=$("#callform");if(fm)fm.addEventListener("submit",e=>{e.preventDefault();const v=$("#calln").value;if(!telOk(v)){toast(t("call_bad"));return}confirmCall(telPretty(v),v)})}
+function confirmCall(name,num){const n=telClean(num),lnk=CALL.lid?S.links.find(x=>x.id===CALL.lid):null;
+ const body=isDesk()?`<div class="qrw callqr"><img src="${svgUrl(qrSvg("tel:"+n))}" alt="${esc(t("call_pc"))}"></div><p style="text-align:center;margin:.4rem 0 .8rem">${t("call_pc")}</p>`
+  :`${window.LinkoNative?`<p class="mut" style="text-align:center;margin:0 0 .8rem">${t("call_android")}</p>`:""}<button class="btn callyes" data-a="calldo" data-id="${esc(n)}">${ic("ic-phone")}${t("call_yes")}</button>`;
+ sheet(`<div class="grab"></div><h2 id="sh-t" style="text-align:center;display:block">${t("call_confirm",{n:esc(name)})}</h2><p class="telbig">${esc(telPretty(n))}</p>${body}
+ <div class="callact"><button class="btn o" data-a="callcopy" data-id="${esc(n)}">${ic("ic-copy")}${t("call_copy")}</button><button class="btn o" data-a="callcancel">${t("call_cancel")}</button></div>
+ ${lnk?`<button class="opt" data-a="rshare" data-id="${lnk.id}" style="margin-top:.6rem">${ic("ic-copy")}<span><b>${t("call_rshare")}</b><small class="mut" style="display:block">${t("call_rshare_sub")}</small></span></button>`:""}`)}
+function editCall(key){const P=PH(),[k,ref]=key.split(":"),f=k==="f"?S.friends.find(x=>x.id===ref):null,c=k==="b"?P.b[+ref]:null;
+ const cur=f?P.f[f.id]||"":c?c.num:"",nm=f?f.n:c?c.n:"";
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-phone")}${cur?t("call_edit"):t("call_add")}</h2><form id="calledf" class="col" style="gap:.6rem">
+ ${f?"":`<label><span class="lab">${t("call_name")}</span><input id="calledn" value="${esc(nm)}" maxlength="40" autocomplete="name"></label>`}
+ <label><span class="lab">${t("call_num")}${f?" · "+esc(f.n):""}</span><input id="calledv" type="tel" inputmode="tel" autocomplete="tel" value="${esc(cur)}" placeholder="06 12 34 56 78"></label>
+ <button class="btn" type="submit">${t("call_save")}</button>${cur?`<button class="btn o" type="button" data-a="calldel" data-id="${esc(key)}">${t("call_del")}</button>`:""}</form>`);
+ const fm=$("#calledf");if(fm)fm.addEventListener("submit",e=>{e.preventDefault();const v=$("#calledv").value,n=f?f.n:($("#calledn").value||"").trim();if(!telOk(v)){toast(t("call_bad"));return}if(!f&&!n){$("#calledn").focus();return}
+  if(f)P.f[f.id]=telClean(v);else if(c){c.n=n.slice(0,40);c.num=telClean(v)}else P.b.push({id:Date.now().toString(36),n:n.slice(0,40),num:telClean(v)});save();toast(t("call_saved"));callSheet(CALL)})}
+function act3(a,id,el){
+ switch(a){
+ case"callf":callSheet({fid:id});return true;
+ case"calll":callSheet({lid:id});return true;
+ case"calledit":editCall(id);return true;
+ case"calldel":{const P=PH(),[k,ref]=id.split(":");if(k==="f")delete P.f[ref];else P.b.splice(+ref,1);save();callSheet(CALL);return true}
+ case"callask":{const P=PH(),[k,ref]=id.split(":");if(k==="f"){const f=S.friends.find(x=>x.id===ref);if(f&&P.f[ref])confirmCall(f.n,P.f[ref])}else{const c=P.b[+ref];if(c)confirmCall(c.n,c.num)}return true}
+ case"calldo":{closeSheet();const n=telClean(id);if(window.LinkoNative&&window.LinkoNative.dial){try{window.LinkoNative.dial(n)}catch(e){}}else location.href="tel:"+n;return true}
+ case"callcopy":(async()=>{try{await navigator.clipboard.writeText(telClean(id))}catch(e){}toast(t("call_copied"))})();return true;
+ case"callcancel":closeSheet();return true;
+ case"rshare":{const l=S.links.find(x=>x.id===id);if(l)shareRecipe(l);return true}
+ }return false}
 function act(a,id,el){
  const lk=()=>S.links.find(x=>x.id===id),fr=()=>S.friends.find(x=>x.id===id);
  switch(a){
@@ -3292,7 +3368,7 @@ document.addEventListener("click",e=>{
  const nv=e.target.closest("[data-nav]");if(nv){if(ignoreClick)return;navGo(nv.dataset.nav);return}
  const tb=e.target.closest("[data-tab]");if(tb){if(ignoreClick)return;go(tb.dataset.tab);return}
  const b=e.target.closest("[data-a]");if(!b)return;
- if(act2(b.dataset.a,b.dataset.id,b))return;act(b.dataset.a,b.dataset.id,b)});
+ if(act3(b.dataset.a,b.dataset.id,b)||act2(b.dataset.a,b.dataset.id,b))return;act(b.dataset.a,b.dataset.id,b)});
 document.addEventListener("input",e=>{
  if(e.target.id==="q"){S.q=e.target.value;const hb=$("#hb");if(hb)hb.innerHTML=homeBody()}
  if(e.target.id==="scale"){const p=+e.target.value;S.set.scale=p/100;document.documentElement.style.fontSize=(16*p/100)+"px";$("#scl").textContent=t("a_size",{p});e.target.setAttribute("aria-valuetext",p+" %")}
@@ -3388,7 +3464,7 @@ function msgHTML(m,f){
 function vChat(){
  const f=fById(S.chatWith);if(!f)return"";CTX={fid:f.id,where:"chat"};
  const ms=convo(f.id);
- return `<div class="cv"><div class="flip top2"><button class="bt" data-a="back" aria-label="${t("back")}">${ic("ic-back")}</button><div class="flip s-${f.st}" style="gap:.5rem;justify-content:center">${avatar(f.n,f.st)}<span><b class="nm">${esc(f.n)}</b><small class="mut" style="display:block">${stLabel(f.st)}</small></span></div><span class="bt" style="visibility:hidden"></span></div><p class="lock">${t("ch_lock")}</p><div class="msgs" id="msgs" role="log" aria-live="polite">${ms.length?ms.map(m=>msgHTML(m,f)).join(""):`<p class="empty">${t("ch_empty",{n:f.n})}</p>`}</div><div class="qrow" role="group" aria-label="${t("quick_title")}">${S.quick.map((p,i)=>`<button data-a="cq" data-id="${i}">${esc(phraseTxt(p))}</button>`).join("")}</div><div id="inrow">${inputRow()}</div></div>`}
+ return `<div class="cv"><div class="flip top2"><button class="bt" data-a="back" aria-label="${t("back")}">${ic("ic-back")}</button><div class="flip s-${f.st}" style="gap:.5rem;justify-content:center">${avatar(f.n,f.st)}<span><b class="nm">${esc(f.n)}</b><small class="mut" style="display:block">${stLabel(f.st)}</small></span></div><button class="bt callbt" data-a="callf" data-id="${f.id}" aria-label="${esc(t("call")+" "+f.n)}" title="${esc(t("call"))}">${ic("ic-phone")}</button></div><p class="lock">${t("ch_lock")}</p><div class="msgs" id="msgs" role="log" aria-live="polite">${ms.length?ms.map(m=>msgHTML(m,f)).join(""):`<p class="empty">${t("ch_empty",{n:f.n})}</p>`}</div><div class="qrow" role="group" aria-label="${t("quick_title")}">${S.quick.map((p,i)=>`<button data-a="cq" data-id="${i}">${esc(phraseTxt(p))}</button>`).join("")}</div><div id="inrow">${inputRow()}</div></div>`}
 function addMsg(fid,m){
  convo(fid).push(m);
  const f=fById(fid),inChat=S.auth&&S.tab==="friends"&&S.sub==="chat"&&S.chatWith===fid;
@@ -3695,7 +3771,7 @@ act2=function(a,id,el){
  case"favs":S.sub="favs";pushH();render();window.scrollTo(0,0);return true;
  case"fth":S.fth=id;render();return true;
  case"fsrc":S.fsrc=id;render();return true;
- case"fopen":{const l=S.links.find(x=>x.id===id);if(!l)return true;if(l.rec){S.sub="rec";S.rid=id;S.rt="ing";pushH();render();window.scrollTo(0,0)}else sheet(`<div class="grab"></div><h2 id="sh-t" style="font-size:1rem">${esc(l.title)}</h2><button class="opt" data-a="rext" data-id="${id}">${ic("ic-recipe")}${t("rc_extract")}</button><a class="opt" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ic("ic-link")}${t("m_open")}</a>`);return true}
+ case"fopen":{const l=S.links.find(x=>x.id===id);if(!l)return true;if(l.rec){S.sub="rec";S.rid=id;S.rt="ing";pushH();render();window.scrollTo(0,0)}else sheet(`<div class="grab"></div><h2 id="sh-t" style="font-size:1rem">${esc(l.title)}</h2><button class="opt" data-a="rext" data-id="${id}">${ic("ic-recipe")}${t("rc_extract")}</button><a class="opt" href="${esc(l.url)}" target="_blank" rel="noopener noreferrer">${ic("ic-link")}${t("m_open")}</a><button class="opt" data-a="calll" data-id="${id}">${ic("ic-phone")}${t("call")}</button><button class="opt" data-a="rshare" data-id="${id}">${ic("ic-copy")}${t("call_rshare")}</button>`);return true}
  case"rext":closeSheet();setTimeout(()=>startExtract(id),50);return true;
  case"ropen":closeSheet();S.sub="rec";S.rid=id;S.rt="ing";pushH();render();return true;
  case"rxgo":{S._ttl=(($("#rxtt")||{}).hidden===false?($("#rxtt").value||"").trim():"");const tx=($("#rxt")||{}).value||"",l=S.links.find(x=>x.id===id);if(l&&!isVideoUrl(l.url))rxArticle(id,tx);else if(l&&!tx.trim()&&window.LinkoNative){S._rx=id;sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-wand")}${t("rc_prog_t")}</h2><div id="rxl">${rxRows(RSRC.map(x=>x[0]))}</div>`);videoText(l.url).then(d=>{if(S._rx===id)rxProgress(id,d||"")})}else rxProgress(id,tx);return true}
@@ -3785,11 +3861,11 @@ sy_login:["Se connecter / créer mon compte","Sign in / create my account"],sy_n
 sy_last:["Dernière synchro : {t}","Last sync: {t}"],sy_wrong:["E-mail ou mot de passe incorrect.","Wrong email or password."],sy_need:["Remplis l’adresse, la clé, l’e-mail et le mot de passe.","Fill in the URL, key, email and password."],
 sy_confirm:["Ton projet demande de confirmer l’e-mail : ouvre le message reçu, puis reviens et reconnecte-toi. (Ou désactive « Confirm email » dans Supabase.)","Your project asks to confirm the email: open the message, then come back and sign in. (Or turn off “Confirm email” in Supabase.)"],
 sy_done:["Synchronisé","Synced"],sy_pulled:["Données récupérées depuis ton compte","Data restored from your account"],sy_first:["Si ce compte contient déjà des données, elles remplacent celles de cet appareil.","If this account already has data, it replaces the data on this device."],sy_err:["Synchro impossible : {e}","Sync failed: {e}"],sy_out:["Synchro désactivée","Sync turned off"]});
-const SYK=["cats","links","cc","shop","memos","del","trash"];
+const SYK=["cats","links","cc","shop","memos","del","trash","phones"];
 const CFG=window.LINKO_CONFIG||{};
 const sbc=()=>({u:(S.set.sb||CFG.supabaseUrl||"").trim().replace(/\/$/,""),k:(S.set.sbk||CFG.supabaseKey||"").trim()});
 const syA=()=>S.sync||(S.sync={});
-const syPick=()=>JSON.parse(JSON.stringify({cats:S.cats,links:S.links.filter(l=>!l.tmp),cc:S.cc||{m:[],f:[],s:[]},shop:S.shop,memos:S.memos}));
+const syPick=()=>JSON.parse(JSON.stringify({cats:S.cats,links:S.links.filter(l=>!l.tmp),cc:S.cc||{m:[],f:[],s:[]},shop:S.shop,memos:S.memos,phones:S.phones||{f:{},b:[]}}));
 async function sbFetch(path,opt,auth){const c=sbc();if(!c.u||!c.k)throw new Error("config");opt=opt||{};const a=syA(),h=Object.assign({apikey:c.k,"Content-Type":"application/json"},opt.headers||{});h.Authorization="Bearer "+(auth!==false&&a.tok?a.tok:c.k);
  const r=await fetch(c.u+path,Object.assign({},opt,{headers:h})),tx=await r.text();let j=null;try{j=JSON.parse(tx)}catch(e){}
  if(!r.ok){const e=new Error((j&&(j.msg||j.message||j.error_description||j.error))||("HTTP "+r.status));e.status=r.status;e.code=j&&(j.error_code||j.code);throw e}return j}

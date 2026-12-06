@@ -79,6 +79,14 @@ public class MainActivity extends Activity {
         wv.setWebViewClient(new WebViewClient() {
             @Override
             public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                try {
+                    // Mise a jour web telechargee (mode developpeur) : meme adresse, donc les donnees restent.
+                    if (HOST.equals(r.getUrl().getHost()) && "/assets/index.html".equals(r.getUrl().getPath())) {
+                        java.io.File f = new java.io.File(getFilesDir(), "web_override.html");
+                        if (f.exists() && getSharedPreferences("dev", 0).getInt("vc", -1) == appVc())
+                            return new WebResourceResponse("text/html", "utf-8", new java.io.FileInputStream(f));
+                    }
+                } catch (Exception ignored) { }
                 return loader.shouldInterceptRequest(r.getUrl());
             }
 
@@ -258,6 +266,46 @@ public class MainActivity extends Activity {
                     wv.evaluateJavascript("window.__linkResolved&&window.__linkResolved(" + JSONObject.quote(i) + "," + JSONObject.quote(r) + ")", null);
                 } });
             } }).start();
+        }
+
+        /** Mode developpeur : telecharge la derniere page web publiee et recharge l'appli (sans reinstaller l'APK). */
+        @JavascriptInterface
+        public void updateWeb() {
+            new Thread(new Runnable() { public void run() {
+                boolean ok = false; String ver = "";
+                try {
+                    HttpURLConnection c = (HttpURLConnection) new URL("https://pirax84.github.io/Linko/index.html?t=" + System.currentTimeMillis()).openConnection();
+                    c.setConnectTimeout(10000); c.setReadTimeout(20000); c.setUseCaches(false);
+                    java.io.InputStream is = c.getInputStream();
+                    java.io.ByteArrayOutputStream bo = new java.io.ByteArrayOutputStream();
+                    byte[] b = new byte[8192]; int n;
+                    while ((n = is.read(b)) > 0) bo.write(b, 0, n);
+                    is.close();
+                    String html = bo.toString("UTF-8");
+                    java.util.regex.Matcher m = java.util.regex.Pattern.compile("APPV=\"([0-9.]+)\"").matcher(html);
+                    if (html.length() > 100000 && html.contains("LinkoNative") && m.find()) {
+                        ver = m.group(1);
+                        java.io.File f = new java.io.File(getFilesDir(), "web_override.html");
+                        java.io.FileOutputStream fo = new java.io.FileOutputStream(f);
+                        fo.write(bo.toByteArray()); fo.close();
+                        getSharedPreferences("dev", 0).edit().putInt("vc", appVc()).apply();
+                        ok = true;
+                    }
+                } catch (Exception ignored) { }
+                final boolean fok = ok; final String fv = ver;
+                runOnUiThread(new Runnable() { public void run() {
+                    wv.evaluateJavascript("window.__webUpdated&&window.__webUpdated(" + fok + "," + JSONObject.quote(fv) + ")", null);
+                    if (fok) wv.postDelayed(new Runnable() { public void run() { wv.loadUrl(HOME); } }, 1200);
+                } });
+            } }).start();
+        }
+
+        @JavascriptInterface
+        public void resetWeb() {
+            runOnUiThread(new Runnable() { public void run() {
+                new java.io.File(getFilesDir(), "web_override.html").delete();
+                wv.loadUrl(HOME);
+            } });
         }
 
         @JavascriptInterface
@@ -452,6 +500,11 @@ public class MainActivity extends Activity {
     }
 
     static MainActivity self;
+
+    @SuppressWarnings("deprecation")
+    private int appVc() {
+        try { return getPackageManager().getPackageInfo(getPackageName(), 0).versionCode; } catch (Exception e) { return -2; }
+    }
 
     /** Envoie une commande (play, pause, next, prev, stop) à la page web. */
     static void sendCmd(final String c) {

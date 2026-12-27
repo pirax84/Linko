@@ -358,6 +358,18 @@ html.lefty .fin{left:5rem;right:.9rem}
 #pl .plti{display:flex;justify-content:space-between;gap:.8rem;align-items:baseline;min-width:0}#pl .plti b{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pl .plti small{color:#b8c2d6;flex:none}
 #pl .plbt{display:flex;justify-content:center;align-items:center;gap:clamp(.3rem,2.5vw,.7rem);min-width:0}#pl .plbt button{flex:0 1 auto;width:clamp(2.5rem,12vw,3.1rem);height:clamp(2.5rem,12vw,3.1rem);border-radius:50%;background:rgba(255,255,255,.12);color:#fff;display:grid;place-items:center}#pl .plbt button.on{background:var(--ac);color:var(--on)}#pl .plbt .big{width:clamp(3.2rem,16vw,4rem);height:clamp(3.2rem,16vw,4rem);background:#fff;color:#14213f}#pl .plbt svg{width:1.4rem;height:1.4rem}#pl .plbt .big svg{width:1.8rem;height:1.8rem}
 @media(max-height:480px) and (orientation:landscape){#pl .plc{grid-template-columns:minmax(0,1fr) auto;align-items:center;padding:.3rem .8rem calc(.3rem + env(safe-area-inset-bottom))}#pl .plti{display:block}#pl .plti b{display:block;max-width:100%}#pl .plbt button{width:2.5rem;height:2.5rem}#pl .plbt .big{width:3rem;height:3rem}#pl .plx{min-height:2.5rem}#pl .plm button{min-height:2.3rem}}
+
+.mnopt{display:grid;gap:.5rem}.mnopt .opt{display:flex;align-items:center;gap:.8rem;text-align:left;padding:.8rem}.mnopt .opt svg{width:1.6rem;height:1.6rem;color:var(--ac);flex:none}.mnopt small{display:block;color:var(--mut);font-weight:500}
+.mnadd{width:100%;margin:.2rem 0 .8rem}.mnpv{position:relative;border-radius:1rem;overflow:hidden;margin-bottom:.6rem;background:var(--tint)}.mnpv img{display:block;width:100%;max-height:11rem;object-fit:cover}.mnpv span{position:absolute;left:.5rem;bottom:.5rem;background:rgba(15,23,32,.78);color:#fff;border-radius:2rem;padding:.25rem .7rem;display:flex;gap:.3rem;align-items:center;font-size:.85rem}.mnpv span svg{width:1rem;height:1rem}
+.mnpg{font-size:1.6rem;font-weight:800;color:var(--ac);text-align:center;margin:.8rem 0}
+#cam{position:fixed;inset:0;z-index:99999;background:#000;display:flex;flex-direction:column}#cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.camtop,.cambot{position:absolute;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:max(.8rem,env(safe-area-inset-top)) 1rem;z-index:2}.camtop{top:0}.cambot{bottom:0;padding-bottom:max(1.2rem,env(safe-area-inset-bottom))}
+.cb{width:3rem;height:3rem;border-radius:50%;border:0;background:rgba(15,23,32,.62);color:#fff;display:grid;place-items:center;cursor:pointer}.cb svg{width:1.4rem;height:1.4rem;color:#fff;stroke:#fff}.cb:focus-visible,.crec:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.camtm{background:rgba(15,23,32,.72);color:#fff;border-radius:2rem;padding:.3rem .8rem;font-weight:800;font-variant-numeric:tabular-nums}
+.crec{width:4.6rem;height:4.6rem;border-radius:50%;border:4px solid #fff;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}.crec i{width:3.4rem;height:3.4rem;border-radius:50%;background:var(--ac);transition:.15s}.crec.on i{width:1.7rem;height:1.7rem;border-radius:.4rem}.crec:disabled{opacity:.4}
+.cammemo{position:absolute;left:.8rem;right:.8rem;bottom:7.5rem;z-index:2}.cammemo textarea{width:100%;background:rgba(15,23,32,.78);color:#fff;border:1px solid rgba(255,255,255,.35);border-radius:1rem;padding:.6rem .8rem;font:inherit}
+.camerr{position:absolute;left:1rem;right:1rem;top:50%;transform:translateY(-50%);background:rgba(15,23,32,.85);color:#fff;border-radius:1rem;padding:1rem;text-align:center;z-index:2}
+.rvid video{width:100%;max-height:60vh;border-radius:1rem;background:#000;display:block}
 </style></head>
 <body>
 <svg width="0" height="0" style="position:absolute"><defs>
@@ -425,7 +437,9 @@ html.lefty .fin{left:5rem;right:.9rem}
 <symbol id="ic-repeat" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3"/></symbol>
 <symbol id="ic-repeat1" viewBox="0 0 24 24"><path d="M4 11V9a3 3 0 0 1 3-3h13M17 3l3 3-3 3M20 13v2a3 3 0 0 1-3 3H4M7 21l-3-3 3-3M11 10l1.500-1v6"/></symbol>
 <symbol id="ic-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
-</defs></svg>
+</defs><symbol id="ic-flip" viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/><path d="M17 8a3 3 0 0 1 3 3M7 16a3 3 0 0 1-3-3"/></symbol>
+<symbol id="ic-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 4 4"/></symbol>
+</svg>
 
 <div id="app"></div>
 <div id="ov" aria-hidden="true"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sh-t"></div></div>
@@ -2987,7 +3001,7 @@ function vAct(){
  return `<h1 class="pg">${t("act_title")}</h1><div class="acts" style="margin:0 0 .8rem"><button class="btn s o" data-a="simshare">${t("sim_share")}</button><button class="btn s o" data-a="readall">${t("read_all")}</button></div>`
  +(S.notifs.length?S.notifs.map(n=>`<div class="row" ${n.nw?`style="border-color:var(--ac)"`:""}><div class="g">${esc(n.txt)}${n.nw?`<span class="sr"> (${t("unread")})</span>`:""}</div></div>`).join(""):`<p class="empty">${t("no_act")}</p>`)}
 const sw=(k,title,desc,on)=>`<button class="setrow" role="switch" aria-checked="${on}" data-a="tog" data-id="${k}"><span class="g"><b>${title}</b>${desc?`<small>${desc}</small>`:""}</span><span class="sw" aria-hidden="true"></span></button>`;
-const APPV="1.21",devOn=()=>((window.LINKO_CONFIG||{}).dev!==false);
+const APPV="1.22",devOn=()=>((window.LINKO_CONFIG||{}).dev!==false);
 const SS_LIST=[["acct","ic-people","ss_acct","ss_acct_d"],["vids","ic-folder","ss_vids","ss_vids_d"],["look","ic-contrast","ss_look","ss_look_d"],["acc","ic-hand","ss_acc","ss_acc_d"],["voice","ic-mic","ss_voice","ss_voice_d"],["social","ic-users","ss_soc","ss_soc_d"],["sync","ic-reset","ss_sync","ss_sync_d"],["more","ic-doc","ss_more","ss_more_d"],["dev","ic-reset","ss_dev","ss_dev_d"]];
 let SS=null;
 function ssPage(k){const P=Math.round(S.set.scale*100);switch(k){
@@ -3650,7 +3664,7 @@ function demoArticle(title){return{title:String(title||"").replace(/#\S+/g,"").t
  ings:[{n:"Yaourt nature",q:"1 pot"},{n:"Sucre",q:"2 pots"},{n:"Farine",q:"3 pots"},{n:"Huile",q:"1 pot"},{n:"Œufs",q:"3"},{n:"Levure chimique",q:"1 sachet"}],
  steps:["Préchauffer le four à 180 °C.","Mélanger le yaourt, le sucre et les œufs.","Ajouter la farine, la levure puis l’huile.","Verser dans un moule et cuire 35 minutes, grille du milieu."]}}
 function startExtract(id,fail){const l=S.links.find(x=>x.id===id);if(!l)return;S._rx=id;const a=!isVideoUrl(l.url);
- sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-recipe")}${t("rc_extract")}</h2><p class="mut" style="margin-bottom:.6rem">${t(a?"rc_a_sub":"rc_extract_sub")}</p>${fail?`<p class="rban">${ic("ic-wand")}<span>${t("rc_a_fail")}</span></p>`:""}<div class="pv"><div class="th" aria-hidden="true">${esc(brand(host(l.url))[0].toUpperCase())}</div><div><b>${esc(l.title)}</b><small>${esc(host(l.url))}</small></div></div><div class="lab">${t("rc_title_q")}</div><div class="seg tseg" role="group" aria-label="${t("rc_title_q")}"><button data-a="ttm" data-id="orig" aria-pressed="true">${t("rc_t_orig")}</button><button data-a="ttm" data-id="custom" aria-pressed="false">${t("rc_t_cust")}</button></div><input id="rxtt" hidden maxlength="80" placeholder="${esc(t("rc_t_ph"))}" aria-label="${esc(t("rc_t_ph"))}"><textarea id="rxt" rows="3" placeholder="${esc(t(a?"rc_a_paste":"rc_paste"))}" aria-label="${esc(t(a?"rc_a_paste":"rc_paste"))}" style="width:100%;margin:.6rem 0"></textarea><button class="btn" data-a="rxgo" data-id="${id}">${t(a?"rc_a_go":"rc_go")}</button>${a?`<button class="lnk" data-a="rxdemo" data-id="${id}">${t("rc_example")}</button>`:""}`)}
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-recipe")}${t("rc_extract")}</h2><p class="mut" style="margin-bottom:.6rem">${t(a?"rc_a_sub":"rc_extract_sub")}</p>${fail?`<p class="rban">${ic("ic-wand")}<span>${t("rc_a_fail")}</span></p>`:""}<div class="pv"><div class="th" aria-hidden="true">${esc(brand(host(l.url))[0].toUpperCase())}</div><div><b>${esc(l.title)}</b><small>${esc(host(l.url))}</small></div></div><div class="lab">${t("rc_title_q")}</div><div class="seg tseg" role="group" aria-label="${t("rc_title_q")}"><button data-a="ttm" data-id="orig" aria-pressed="true">${t("rc_t_orig")}</button><button data-a="ttm" data-id="custom" aria-pressed="false">${t("rc_t_cust")}</button></div><input id="rxtt" hidden maxlength="80" placeholder="${esc(t("rc_t_ph"))}" aria-label="${esc(t("rc_t_ph"))}"><textarea id="rxt" rows="3" placeholder="${esc(t(a?"rc_a_paste":"rc_paste"))}" aria-label="${esc(t(a?"rc_a_paste":"rc_paste"))}" style="width:100%;margin:.6rem 0"></textarea><button class="btn" data-a="rxgo" data-id="${id}">${t(a?"rc_a_go":"rc_go")}</button>${fail?`<button class="btn o" data-a="pxphoto" data-id="${id}" style="margin-top:.4rem">${ic("ic-cam")}<span class="lb">${t("px_photo")}</span></button>`:""}${a?`<button class="lnk" data-a="rxdemo" data-id="${id}">${t("rc_example")}</button>`:""}`)}
 const ASRC=["rc_a_s_page","rc_a_s_photo","rc_a_s_ing","rc_a_s_stp"];
 /* ===== Nettoyage, correction et traduction des recettes ===== */
 const NW={un:1,une:1,deux:2,trois:3,quatre:4,cinq:5,six:6,sept:7,huit:8,neuf:9,dix:10,onze:11,douze:12,quinze:15,vingt:20,demi:.5,demie:.5,uno:1,una:1,dos:2,tres:3,cuatro:4,cinco:5,seis:6,siete:7,ocho:8,nueve:9,diez:10,doce:12,medio:.5,media:.5,one:1,two:2,three:3,four:4,five:5,seven:7,eight:8,nine:9,ten:10,eleven:11,twelve:12,half:.5},NWK=Object.keys(NW);
@@ -4052,7 +4066,7 @@ async function rxPipeline(id,pasted){const l=S.links.find(x=>x.id===id);if(!l)re
  let res;try{res=await pxRun(l,pasted,up)}catch(e){res={rec:null,why:"net"}}
  if(S._rx!==id)return;
  if(res.rec){setTimeout(()=>rxFinish(id,res.rec),600);return}
- const m=$("#pxm");if(m)m.innerHTML=`<p class="rban" role="alert">${ic("ic-wand")}<span><b>${t("px_fail_t")}.</b> ${t({pc:"px_why_pc",private:"px_why_private",net:"px_why_net"}[res.why]||"px_why_none")}</span></p><div class="trio" style="grid-template-columns:1fr;gap:.4rem"><button class="btn" data-a="pxpaste" data-id="${id}">${t("px_paste")}</button><button class="btn o" data-a="pxmanual" data-id="${id}">${t("px_manual")}</button><button class="btn o" data-a="pxex" data-id="${id}">${t("px_ex")}</button></div>`}
+ const m=$("#pxm");if(m)m.innerHTML=`<p class="rban" role="alert">${ic("ic-wand")}<span><b>${t("px_fail_t")}.</b> ${t({pc:"px_why_pc",private:"px_why_private",net:"px_why_net"}[res.why]||"px_why_none")}</span></p><div class="trio" style="grid-template-columns:1fr;gap:.4rem"><button class="btn" data-a="pxpaste" data-id="${id}">${t("px_paste")}</button><button class="btn o" data-a="pxphoto" data-id="${id}">${ic("ic-cam")}<span class="lb">${t("px_photo")}</span></button><button class="btn o" data-a="pxmanual" data-id="${id}">${t("px_manual")}</button><button class="btn o" data-a="pxex" data-id="${id}">${t("px_ex")}</button></div>`}
 const _a7=act2;
 act2=function(a,id,el){
  switch(a){
@@ -4449,10 +4463,98 @@ document.addEventListener("fullscreenchange",()=>{if(!document.fullscreenElement
 /* mise à jour des anciennes fiches */
 (function(){let n=0;S.links.forEach(l=>{if(l.rec&&Array.isArray(l.rec.steps)&&!l.rec.sp&&!l.rec.edited){l.rec.steps=stepsFrom(l.rec.steps);l.rec.sp=1;n++}});if(n)save0()})();
 
+/* ===== v1.22 : Ajouter ma recette (selfie vidéo / photo / écrire) + photo de recette lue sur le téléphone ===== */
+Object.assign(T,{
+mn_add:["Ajouter ma recette","Add my recipe"],mn_t:["Créer ma recette","Create my recipe"],mn_sub:["Comment veux-tu la présenter ?","How do you want to present it?"],
+mn_vid:["Selfie vidéo","Selfie video"],mn_vid_d:["Tu te filmes en cuisinant ou en expliquant","Film yourself cooking or explaining"],
+mn_pho:["Photo du plat","Photo of the dish"],mn_pho_d:["Une photo, puis tu écris la recette","A photo, then you write the recipe"],
+mn_wri:["Écrire seulement","Write only"],mn_wri_d:["Sans image ni vidéo","No picture or video"],
+mn_imp:["Choisir un fichier","Choose a file"],mn_flip:["Changer de caméra","Switch camera"],mn_close:["Fermer la caméra","Close the camera"],
+mn_rec:["Démarrer l’enregistrement","Start recording"],mn_stop:["Arrêter l’enregistrement","Stop recording"],mn_shot:["Prendre la photo","Take the photo"],
+mn_memo:["Aide-mémoire","Memo"],mn_memo_ph:["Écris ici tes ingrédients : ils s’affichent sur l’écran mais pas dans la vidéo","Write your ingredients here: shown on screen, not in the video"],
+mn_cam_err:["La caméra n’est pas disponible (autorisation refusée ou appareil absent). Tu peux choisir un fichier à la place.","The camera is not available (permission refused or no device). You can pick a file instead."],
+mn_ttl:["Nom de la recette","Recipe name"],mn_ing:["Ingrédients (un par ligne, ex : 200 g farine)","Ingredients (one per line, e.g. 200 g flour)"],
+mn_stp:["Étapes (une par ligne)","Steps (one per line)"],mn_who:["Qui peut la voir ?","Who can see it?"],mn_me:["Moi seul","Only me"],mn_fr:["Mes amis","My friends"],
+mn_pub:["Publier ma recette","Publish my recipe"],mn_need:["Donne un nom à ta recette.","Give your recipe a name."],mn_done:["Recette ajoutée","Recipe added"],
+mn_vok:["Vidéo enregistrée","Video recorded"],mn_novid:["La vidéo n’a pas pu être gardée sur cet appareil.","The video could not be kept on this device."],
+mn_vnote:["La vidéo reste sur cet appareil. Tes amis reçoivent la recette écrite.","The video stays on this device. Your friends receive the written recipe."],
+px_photo:["Photographier la recette","Photograph the recipe"],px_ocr_t:["Lecture de la photo","Reading the photo"],px_ocr_w:["Linko lit le texte… la première fois, cela peut prendre une minute.","Linko is reading the text… the first time can take a minute."],
+px_ocr_net:["La lecture de photo a besoin d’internet la première fois. Colle le texte ou remplis à la main.","Reading a photo needs internet the first time. Paste the text or fill in by hand."],
+px_ocr_none:["Aucun texte lisible sur cette photo. Essaie plus près et bien éclairé, ou colle le texte.","No readable text in this photo. Try closer and well lit, or paste the text."]});
+let MD=null,CAM=null;
+const mnCat=()=>S.cats.find(c=>c.k==="c_rec");
+function mineStart(){MD={title:"",ings:"",steps:"",vis:"me",img:"",blob:null,mode:"write",dur:0};
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-recipe")}${t("mn_t")}</h2><p class="mut" style="margin-bottom:.6rem">${t("mn_sub")}</p><div class="mnopt"><button class="opt" data-a="mn_v">${ic("ic-video")}<span><b>${t("mn_vid")}</b><small>${t("mn_vid_d")}</small></span></button><button class="opt" data-a="mn_p">${ic("ic-cam")}<span><b>${t("mn_pho")}</b><small>${t("mn_pho_d")}</small></span></button><button class="opt" data-a="mn_w">${ic("ic-pen")}<span><b>${t("mn_wri")}</b><small>${t("mn_wri_d")}</small></span></button></div>`)}
+function pickFile(acc,cb){const i=document.createElement("input");i.type="file";i.accept=acc;i.style.display="none";i.onchange=()=>{const f=i.files&&i.files[0];i.remove();if(f)cb(f)};document.body.appendChild(i);i.click()}
+function camOpen(mode){closeSheet();camClose();
+ const d=document.createElement("div");d.id="cam";d.setAttribute("role","dialog");d.setAttribute("aria-label",t(mode==="video"?"mn_vid":"mn_pho"));
+ d.innerHTML=`<video id="camv" autoplay muted playsinline></video><div class="camtop"><button class="cb" data-a="mn_close" aria-label="${esc(t("mn_close"))}">${ic("ic-x")}</button><span id="camt" class="camtm" hidden>00:00</span><button class="cb" data-a="mn_flip" aria-label="${esc(t("mn_flip"))}">${ic("ic-flip")}</button></div><div id="cammemo" class="cammemo" hidden><textarea id="cammt" rows="4" placeholder="${esc(t("mn_memo_ph"))}" aria-label="${esc(t("mn_memo"))}">${esc(MD.ings||"")}</textarea></div><p id="camerr" class="camerr" role="alert" hidden></p><div class="cambot">${mode==="video"?`<button class="cb" data-a="mn_memo" aria-label="${esc(t("mn_memo"))}">${ic("ic-recipe")}</button>`:`<button class="cb" data-a="mn_file" aria-label="${esc(t("mn_imp"))}">${ic("ic-image")}</button>`}<button id="camrec" class="crec" data-a="mn_shot" aria-label="${esc(t(mode==="video"?"mn_rec":"mn_shot"))}"><i></i></button><button class="cb" data-a="mn_file" aria-label="${esc(t("mn_imp"))}" ${mode==="video"?"":"style=\"visibility:hidden\""}>${ic("ic-image")}</button></div>`;
+ document.body.appendChild(d);document.documentElement.classList.add("camon");CAM={mode,facing:mode==="photo"?"environment":"user",stream:null,rec:null,chunks:[],t0:0,tm:null};camStart()}
+async function camStart(){if(!CAM)return;if(CAM.stream)CAM.stream.getTracks().forEach(x=>x.stop());const v=$("#camv"),er=$("#camerr");
+ try{if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia)throw 0;
+  const s=await navigator.mediaDevices.getUserMedia({video:{facingMode:CAM.facing,width:{ideal:1280},height:{ideal:720}},audio:CAM.mode==="video"});
+  if(!CAM){s.getTracks().forEach(x=>x.stop());return}CAM.stream=s;v.srcObject=s;v.style.transform=CAM.facing==="user"?"scaleX(-1)":"none";if(er)er.hidden=true}
+ catch(e){if(er){er.hidden=false;er.textContent=t("mn_cam_err")}const r=$("#camrec");if(r)r.disabled=true}}
+function camClose(){if(CAM){if(CAM.tm)clearInterval(CAM.tm);if(CAM.rec){CAM.rec.onstop=null;try{CAM.rec.stop()}catch(e){}}if(CAM.stream)CAM.stream.getTracks().forEach(x=>x.stop())}CAM=null;const d=$("#cam");if(d)d.remove();document.documentElement.classList.remove("camon")}
+function camShut(){if(!CAM||!CAM.stream)return;const v=$("#camv");
+ const snap=(w)=>{const c=document.createElement("canvas"),k=Math.min(1,w/(v.videoWidth||w));c.width=Math.round((v.videoWidth||w)*k);c.height=Math.round((v.videoHeight||w*.75)*k);const x=c.getContext("2d");if(CAM.facing==="user"){x.translate(c.width,0);x.scale(-1,1)}x.drawImage(v,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.78)};
+ if(CAM.mode==="photo"){MD.img=snap(1024);MD.mode="photo";camClose();mineForm();return}
+ if(CAM.rec){CAM.rec.stop();return}
+ if(typeof MediaRecorder==="undefined"){const e=$("#camerr");e.hidden=false;e.textContent=t("mn_cam_err");return}
+ MD.img=snap(640);MD.mode="video";const ms=["video/webm;codecs=vp9,opus","video/webm;codecs=vp8,opus","video/webm","video/mp4"],mt=ms.find(m=>MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(m))||"";
+ let rc;try{rc=new MediaRecorder(CAM.stream,mt?{mimeType:mt,videoBitsPerSecond:1500000}:{})}catch(e){rc=new MediaRecorder(CAM.stream)}
+ CAM.rec=rc;CAM.chunks=[];CAM.t0=Date.now();rc.ondataavailable=e=>{if(e.data&&e.data.size)CAM.chunks.push(e.data)};
+ rc.onstop=()=>{const ch=CAM?CAM.chunks:[],d=CAM?(Date.now()-CAM.t0)/1000:0;MD.blob=new Blob(ch,{type:rc.mimeType||mt||"video/webm"});MD.dur=d;camClose();mineForm()};
+ rc.start(1000);const r=$("#camrec");r.classList.add("on");r.setAttribute("aria-label",t("mn_stop"));const tt=$("#camt");tt.hidden=false;
+ CAM.tm=setInterval(()=>{const s=Math.floor((Date.now()-CAM.t0)/1000);tt.textContent=String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");if(s>=180&&CAM&&CAM.rec)CAM.rec.stop()},500)}
+function mineForm(){const d=MD;
+ const pv=d.mode==="video"?`<div class="mnpv">${d.img?`<img src="${esc(d.img)}" alt="">`:""}<span>${ic("ic-video")}${t("mn_vok")} · ${Math.floor(d.dur/60)}:${String(Math.round(d.dur%60)).padStart(2,"0")}</span></div>`:d.img?`<div class="mnpv"><img src="${esc(d.img)}" alt="${esc(t("mn_pho"))}"></div>`:"";
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-recipe")}${t("mn_t")}</h2>${pv}<div class="lab">${t("mn_ttl")}</div><input id="mntt" maxlength="80" value="${esc(d.title)}" aria-label="${esc(t("mn_ttl"))}"><div class="lab">${t("mn_ing")}</div><textarea id="mnig" rows="4" aria-label="${esc(t("mn_ing"))}">${esc(d.ings)}</textarea><div class="lab">${t("mn_stp")}</div><textarea id="mnst" rows="4" aria-label="${esc(t("mn_stp"))}">${esc(d.steps)}</textarea><div class="lab">${t("mn_who")}</div><div class="seg" role="group" aria-label="${esc(t("mn_who"))}"><button data-a="mn_vis" data-id="me" aria-pressed="${d.vis==="me"}">${t("mn_me")}</button><button data-a="mn_vis" data-id="friends" aria-pressed="${d.vis==="friends"}">${t("mn_fr")}</button></div>${d.mode==="video"?`<p class="mut" style="margin:.5rem 0">${t("mn_vnote")}</p>`:""}<button class="btn" data-a="mn_pub" style="margin-top:.6rem">${t("mn_pub")}</button>`)}
+function mnRead(){const g=i=>($(i)||{}).value;if($("#mntt")){MD.title=g("#mntt")||"";MD.ings=g("#mnig")||"";MD.steps=g("#mnst")||""}}
+function mnIng(line){line=line.trim();if(!line)return null;const x=splitQ(line);let q=x.q,n=x.u;if(q){const m=n.match(new RegExp("^("+UREG+")\\s+(.*)$","i"));if(m){q=q+" "+m[1];n=m[2]}}else{q="";n=line}n=n.replace(/^(de |d['’]|of )\s*/i,"").trim();return n?{q:q.trim(),n,miss:!q,chk:false}:null}
+async function minePublish(){mnRead();const d=MD,ti=d.title.trim();if(!ti){toast(t("mn_need"));const e=$("#mntt");if(e)e.focus();return}
+ const id=uid(),c=mnCat();let vid=0;if(d.blob){vid=(await idbPut("vid:"+id,d.blob))?1:0;if(!vid)toast(t("mn_novid"))}
+ const ings=d.ings.split(/\n+/).map(mnIng).filter(Boolean),steps=d.steps.split(/\n+/).map(s=>s.replace(/^\s*(\d+[.)\-]\s*)/,"").replace(/\s+/g," ").trim()).filter(Boolean);
+ const rec={title:ti,orig:ti,titleMode:"custom",prep:null,cook:null,serv:null,temp:"",pos:"",ings,steps,note:"",src:[],img:d.img||"",mine:1,vid,vis:d.vis,demo:false,demoA:false,edited:1,sp:1,nm:1,have:[]};
+ const l={id,cat:c?c.id:null,url:"https://linko.local/mine/"+id,title:ti,fav:true,at:Date.now(),note:"",img:d.img||"",mine:1,vis:d.vis,rec};
+ S.links.unshift(l);save();closeSheet();S.tab="links";S.sub="rec";S.rid=id;S.rt="ing";pushH();render();window.scrollTo(0,0);toast(t("mn_done"));MD=null;
+ if(d.vis==="friends"&&S.friends.some(f=>f.s==="ok"))setTimeout(()=>shareSheet("l",id),500)}
+async function mineVid(id){const b=await idbGet("vid:"+id),box=document.querySelector(".rvid");if(!box||!b)return;const l=S.links.find(x=>x.id===id),u=URL.createObjectURL(b);box.innerHTML=`<video controls playsinline preload="metadata" src="${u}" ${l&&l.img?`poster="${esc(l.img)}"`:""} aria-label="${esc(t("mn_vid"))}"></video>`}
+const _vRec22=vRec;vRec=function(){const h=_vRec22(),l=recOf();if(l&&l.mine)setTimeout(()=>{if(l.rec.vid)mineVid(l.id);else if(!l.rec.img){const b=document.querySelector(".rvid");if(b)b.remove()}},30);return h};
+const _vCat22=vCat;vCat=function(){const h=_vCat22(),c=S.cats.find(c=>c.id===S.cat);if(!c||c.k!=="c_rec")return h;const i=h.indexOf("</div>");return i<0?h:h.slice(0,i+6)+`<button class="btn mnadd" data-a="mn_add">${ic("ic-plus")}<span class="lb">${t("mn_add")}</span></button>`+h.slice(i+6)};
+/* photo de recette -> texte lu sur le téléphone (gratuit) */
+let _tess;const loadTess=()=>_tess||(_tess=new Promise((ok,ko)=>{if(window.Tesseract)return ok(window.Tesseract);const s=document.createElement("script");s.src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";s.onload=()=>ok(window.Tesseract);s.onerror=()=>{_tess=null;ko(new Error("net"))};document.head.appendChild(s)}));
+async function ocrFile(f,prog){const Z=await loadTess(),w=await Z.createWorker(["fra","eng"],1,{logger:m=>{if(prog&&typeof m.progress==="number")prog(Math.round(m.progress*100))}});try{const r=await w.recognize(f);return(r.data.text||"").trim()}finally{try{await w.terminate()}catch(e){}}}
+function ocrFail(id,k){sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-wand")}${t("px_ocr_t")}</h2><p class="rban" role="alert">${ic("ic-wand")}<span>${t(k)}</span></p><div class="trio" style="grid-template-columns:1fr;gap:.4rem"><button class="btn" data-a="pxpaste" data-id="${id}">${t("px_paste")}</button><button class="btn o" data-a="pxmanual" data-id="${id}">${t("px_manual")}</button></div>`)}
+function ocrStart(id){pickFile("image/*",async f=>{const l=S.links.find(x=>x.id===id);if(!l)return;S._rx=id;
+ sheet(`<div class="grab"></div><h2 id="sh-t">${ic("ic-wand")}${t("px_ocr_t")}</h2><p class="mut">${t("px_ocr_w")}</p><p id="ocrp" class="mnpg" aria-live="polite">0 %</p>`);
+ let tx="";try{tx=await ocrFile(f,p=>{const e=$("#ocrp");if(e)e.textContent=p+" %"})}catch(e){ocrFail(id,"px_ocr_net");return}
+ if(S._rx!==id)return;if(tx.replace(/\s/g,"").length<25){ocrFail(id,"px_ocr_none");return}
+ S._ttl="";if(isVideoUrl(l.url))rxPipeline(id,tx);else rxArticle(id,tx)})}
+const _a22=act2;
+act2=function(a,id,el){
+ switch(a){
+ case"mn_add":mineStart();return true;
+ case"mn_v":camOpen("video");return true;
+ case"mn_p":camOpen("photo");return true;
+ case"mn_w":MD.mode="write";mineForm();return true;
+ case"mn_close":{camClose();const m=MD;mineStart();MD=m;return true}
+ case"mn_flip":if(CAM){CAM.facing=CAM.facing==="user"?"environment":"user";camStart()}return true;
+ case"mn_shot":camShut();return true;
+ case"mn_memo":{const m=$("#cammemo");if(m){m.hidden=!m.hidden;if(!m.hidden){const x=$("#cammt");x&&x.focus()}}return true}
+ case"mn_file":{const m=CAM&&CAM.mode,cm=$("#cammt");if(cm&&MD)MD.ings=cm.value;pickFile(m==="video"?"video/*":"image/*",f=>{
+   if(m==="video"){MD.blob=f;MD.mode="video";MD.dur=0;const v=document.createElement("video");v.preload="metadata";v.muted=true;v.src=URL.createObjectURL(f);v.onloadeddata=()=>{v.currentTime=Math.min(1,(v.duration||1)/2)};v.onseeked=()=>{try{const c=document.createElement("canvas"),k=Math.min(1,640/v.videoWidth);c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext("2d").drawImage(v,0,0,c.width,c.height);MD.img=c.toDataURL("image/jpeg",.75);MD.dur=v.duration||0}catch(e){}camClose();mineForm()};v.onerror=()=>{camClose();mineForm()}}
+   else{const im=new Image();im.onload=()=>{const k=Math.min(1,1024/im.width),c=document.createElement("canvas");c.width=im.width*k;c.height=im.height*k;c.getContext("2d").drawImage(im,0,0,c.width,c.height);MD.img=c.toDataURL("image/jpeg",.78);MD.mode="photo";camClose();mineForm()};im.src=URL.createObjectURL(f)}});return true}
+ case"mn_vis":mnRead();MD.vis=id;mineForm();return true;
+ case"mn_pub":minePublish();return true;
+ case"pxphoto":ocrStart(id);return true;
+ }
+ return _a22(a,id,el)};
+const _bk22=back;back=function(){if(CAM){camClose();const m=MD;mineStart();MD=m;return}return _bk22.apply(this,arguments)};
 trPurge();try{normAll()}catch(e){}setTimeout(thumbScan,1500);setTimeout(bkRemind,4000);
 if(!S.auth)S.step="main";render();incoming();if(S.auth&&S.sync&&S.sync.tok)setTimeout(()=>syncNow(false),1500);
 
-window.__linko={openSave,stepsFrom,hiStep,fixAsr,plStart,PL,edOpen,splitQ,ED:()=>ED,plNext,plPrev,px:pxRun,pxRows,vb:()=>VB,S:()=>S,syncNow,qrSvg,thumbScan,fetchThumb,rxFinish,normRec,splitIng,isFR,recTranslate,tmNew:(l,m)=>{tmNew(l,m);render()},tick};
+window.__linko={render,MD:()=>MD,openSave,stepsFrom,hiStep,fixAsr,plStart,PL,edOpen,splitQ,ED:()=>ED,plNext,plPrev,px:pxRun,pxRows,vb:()=>VB,S:()=>S,syncNow,qrSvg,thumbScan,fetchThumb,rxFinish,normRec,splitIng,isFR,recTranslate,tmNew:(l,m)=>{tmNew(l,m);render()},tick};
 })();
 </script>
 </body></html>

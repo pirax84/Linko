@@ -49,6 +49,7 @@ public class MainActivity extends Activity {
     private View customView;
     private WebChromeClient.CustomViewCallback customCb;
     private PermissionRequest pending;
+    private boolean pendMic, pendCam;
     private ValueCallback<Uri[]> fileCb;
 
     @Override
@@ -109,7 +110,7 @@ public class MainActivity extends Activity {
                 try {
                     Intent i = new Intent(Intent.ACTION_GET_CONTENT);
                     i.addCategory(Intent.CATEGORY_OPENABLE);
-                    i.setType("*/*");
+                    String[] acc = params.getAcceptTypes(); i.setType(acc != null && acc.length > 0 && acc[0] != null && acc[0].length() > 0 ? acc[0] : "*/*");
                     startActivityForResult(Intent.createChooser(i, "Linko"), 41);
                 } catch (Exception e) { fileCb = null; cb.onReceiveValue(null); return false; }
                 return true;
@@ -119,14 +120,26 @@ public class MainActivity extends Activity {
             public void onPermissionRequest(final PermissionRequest req) {
                 runOnUiThread(new Runnable() {
                     public void run() {
-                        boolean wantsMic = false;
-                        for (String r : req.getResources()) if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) wantsMic = true;
-                        if (!wantsMic) { req.deny(); return; }
-                        if (Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
-                            pending = req;
-                            requestPermissions(new String[]{Manifest.permission.RECORD_AUDIO}, 7);
+                        boolean wantsMic = false, wantsCam = false;
+                        for (String r : req.getResources()) {
+                            if (PermissionRequest.RESOURCE_AUDIO_CAPTURE.equals(r)) wantsMic = true;
+                            if (PermissionRequest.RESOURCE_VIDEO_CAPTURE.equals(r)) wantsCam = true;
+                        }
+                        if (!wantsMic && !wantsCam) { req.deny(); return; }
+                        java.util.ArrayList<String> need = new java.util.ArrayList<String>();
+                        if (Build.VERSION.SDK_INT >= 23) {
+                            if (wantsMic && checkSelfPermission(Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) need.add(Manifest.permission.RECORD_AUDIO);
+                            if (wantsCam && checkSelfPermission(Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) need.add(Manifest.permission.CAMERA);
+                        }
+                        if (need.isEmpty()) {
+                            java.util.ArrayList<String> ok = new java.util.ArrayList<String>();
+                            if (wantsMic) ok.add(PermissionRequest.RESOURCE_AUDIO_CAPTURE);
+                            if (wantsCam) ok.add(PermissionRequest.RESOURCE_VIDEO_CAPTURE);
+                            req.grant(ok.toArray(new String[0]));
                         } else {
-                            req.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
+                            pending = req;
+                            pendMic = wantsMic; pendCam = wantsCam;
+                            requestPermissions(need.toArray(new String[0]), 7);
                         }
                     }
                 });
@@ -473,8 +486,15 @@ public class MainActivity extends Activity {
     @Override
     public void onRequestPermissionsResult(int code, String[] p, int[] g) {
         if (code == 7 && pending != null) {
-            if (g.length > 0 && g[0] == PackageManager.PERMISSION_GRANTED) pending.grant(new String[]{PermissionRequest.RESOURCE_AUDIO_CAPTURE});
-            else pending.deny();
+            java.util.ArrayList<String> ok = new java.util.ArrayList<String>();
+            for (int i = 0; i < p.length && i < g.length; i++) {
+                if (g[i] != PackageManager.PERMISSION_GRANTED) continue;
+                if (Manifest.permission.RECORD_AUDIO.equals(p[i])) ok.add(PermissionRequest.RESOURCE_AUDIO_CAPTURE);
+                if (Manifest.permission.CAMERA.equals(p[i])) ok.add(PermissionRequest.RESOURCE_VIDEO_CAPTURE);
+            }
+            if (pendMic && Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED && !ok.contains(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) ok.add(PermissionRequest.RESOURCE_AUDIO_CAPTURE);
+            if (pendCam && Build.VERSION.SDK_INT >= 23 && checkSelfPermission(Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED && !ok.contains(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) ok.add(PermissionRequest.RESOURCE_VIDEO_CAPTURE);
+            if (ok.isEmpty()) pending.deny(); else pending.grant(ok.toArray(new String[0]));
             pending = null;
         }
     }
